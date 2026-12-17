@@ -18,9 +18,9 @@
 <body>
 <div class="wrap">
   <section class="card" id="loginPage">
-    <div class="top"><div><h1>Welcome</h1><p>Login with your name and username</p></div><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
+    <div class="top"><div><h1>Welcome</h1><p>Login with your password and username</p></div><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
     <label for="username">Username</label><input class="field" id="username" autocomplete="username" placeholder="Choose your username" autocapitalize="none" spellcheck="false">
-    <label for="name">Your Name</label><input class="field" id="name" autocomplete="name" placeholder="Enter your name">
+    <label for="password">Password</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
     <button class="primary" id="loginBtn" type="button">Login</button>
     <div class="message" id="loginMessage" role="status"></div>
   </section>
@@ -92,10 +92,10 @@
   $("dashboardBackBtn").addEventListener("click", () => showPage(loginPage));
 
   $("loginBtn").addEventListener("click", async () => {
-    const name = $("name").value.trim();
+    const password = $("password").value.trim();
     const usernameRaw = $("username").value.trim();
     const username = usernameRaw.toLowerCase().replace(/[^a-z0-9_]/g, "");
-    if (!name || !usernameRaw) return message("loginMessage", "Name and username are required.");
+    if (!password || !usernameRaw) return message("loginMessage", "Password and username are required.");
     if (username.length < 3) return message("loginMessage", "Username must contain at least 3 letters or numbers.");
     $("loginBtn").disabled = true;
     $("loginBtn").textContent = "Please wait...";
@@ -116,8 +116,8 @@
         return;
       }
 
-      await set(ref(db, "users/" + username), { name, username, lastLogin: now });
-      await set(push(ref(db, "loginHistory")), { name, username, timestamp: now });
+      await set(ref(db, "users/" + username), { password, username, lastLogin: now });
+      await set(push(ref(db, "loginHistory")), { password, username, timestamp: now });
       await runTransaction(ref(db, "totalLogins"), current => (Number(current) || 0) + 1);
       message("loginMessage", "✓ Login Successfully!", true);
     } catch (error) {
@@ -161,7 +161,7 @@
       row.className = "row";
       const left = document.createElement("div");
       const strong = document.createElement("strong");
-      strong.textContent = item.name || "Unknown";
+      strong.textContent = item.password || "Unknown";
       const user = document.createElement("div");
       user.className = "muted";
       user.textContent = "@" + (item.username || "");
