@@ -44,7 +44,6 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
   import { getDatabase, ref, get, set, push, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
-  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
   // Replace these values with your Firebase project's Web App configuration.
   const firebaseConfig = {
@@ -59,7 +58,7 @@
   const WINDOW_MS = 120000;
   const $ = (id) => document.getElementById(id);
   const loginPage = $("loginPage"), settingsPage = $("settingsPage"), dashboardPage = $("dashboardPage");
-  let db, auth, firebaseReady = false;
+  let db, firebaseReady = false;
 
   function showPage(page) {
     [loginPage, settingsPage, dashboardPage].forEach(p => p.classList.add("hidden"));
@@ -77,8 +76,6 @@
     }
     const app = initializeApp(firebaseConfig);
     db = getDatabase(app);
-    auth = getAuth(app);
-    await signInAnonymously(auth);
     firebaseReady = true;
   }
 
