@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login System</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0d1224;color:#f4f6ff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
+    .wrap{width:100%;max-width:430px}.card{background:#171f38;border:1px solid #2b385d;border-radius:18px;padding:24px;box-shadow:0 18px 55px #0006}
+    h1{margin:0 0 8px;font-size:25px}p{color:#aab6d5;line-height:1.5}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    button{border:0;border-radius:10px;padding:13px 16px;background:#7657ff;color:white;font-weight:700;cursor:pointer}
+    .settings{padding:9px 12px;background:#293657}.field{width:100%;padding:14px;margin:8px 0 14px;border-radius:10px;border:1px solid #3a496e;background:#0e162b;color:white;font-size:16px}
+    label{font-size:14px;color:#c7d1eb}.primary{width:100%}.message{min-height:22px;margin:12px 0;color:#72e6ad;font-size:14px}.hidden{display:none!important}
+    .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2c3857;font-size:14px}.muted{color:#9eaccb}.stat{font-size:28px;font-weight:800;margin:8px 0 18px}
+    .list{max-height:340px;overflow:auto}.back{background:#34415f;margin-top:12px;width:100%}.danger{color:#ff9c9c}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card" id="loginPage">
+    <div class="top"><div><h1>Welcome</h1><p>Login with your name and username</p></div><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
+    <label for="name">Your Name</label><input class="field" id="name" autocomplete="name" placeholder="Enter your name">
+    <label for="username">Username</label><input class="field" id="username" autocomplete="username" placeholder="Choose your username">
+    <button class="primary" id="loginBtn" type="button">Login</button>
+    <div class="message" id="loginMessage" role="status"></div>
+  </section>
+
+  <section class="card hidden" id="settingsPage">
+    <h1>Admin Settings</h1><p>Enter admin PIN to open the dashboard.</p>
+    <label for="adminPin">Admin PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
+    <button class="primary" id="openDashboardBtn" type="button">Open Dashboard</button>
+    <div class="message danger" id="adminMessage" role="status"></div>
+    <button class="back" id="backBtn" type="button">Back</button>
+  </section>
+
+  <section class="card hidden" id="dashboardPage">
+    <h1>Login Dashboard</h1><p>Total successful logins</p><div class="stat" id="totalLogins">0</div>
+    <h3>Login History</h3><div class="list" id="historyList"><p>Loading...</p></div>
+    <button class="back" id="refreshBtn" type="button">Refresh</button>
+    <button class="back" id="dashboardBackBtn" type="button">Back to Login</button>
+  </section>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getDatabase, ref, get, set, push, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  // Replace these values with your Firebase project's Web App configuration.
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.REGION.firebasedatabase.app",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const ADMIN_PIN = "2580";
+  const MAX_LOGINS = 6;
+  const WINDOW_MS = 120000;
+  const $ = (id) => document.getElementById(id);
+  const loginPage = $("loginPage"), settingsPage = $("settingsPage"), dashboardPage = $("dashboardPage");
+  let db, auth, firebaseReady = false;
+
+  function showPage(page) {
+    [loginPage, settingsPage, dashboardPage].forEach(p => p.classList.add("hidden"));
+    page.classList.remove("hidden");
+  }
+  function message(id, text, good=false) {
+    $(id).textContent = text;
+    $(id).style.color = good ? "#72e6ad" : "#ff9c9c";
+  }
+
+  async function initializeFirebase() {
+    if (firebaseReady) return;
+    if (firebaseConfig.apiKey === "YOUR_API_KEY" || firebaseConfig.projectId === "YOUR_PROJECT_ID") {
+      throw new Error("Please add your Firebase Web App configuration in index.html.");
+    }
+    const app = initializeApp(firebaseConfig);
+    db = getDatabase(app);
+    auth = getAuth(app);
+    await signInAnonymously(auth);
+    firebaseReady = true;
+  }
+
+  $("settingsBtn").addEventListener("click", () => {
+    $("adminPin").value = "";
+    message("adminMessage", "");
+    showPage(settingsPage);
+  });
+  $("backBtn").addEventListener("click", () => showPage(loginPage));
+  $("dashboardBackBtn").addEventListener("click", () => showPage(loginPage));
+
+  $("loginBtn").addEventListener("click", async () => {
+    const name = $("name").value.trim();
+    const usernameRaw = $("username").value.trim();
+    const username = usernameRaw.toLowerCase().replace(/[^a-z0-9_]/g, "");
+    if (!name || !usernameRaw) return message("loginMessage", "Name and username are required.");
+    if (username.length < 3) return message("loginMessage", "Username must contain at least 3 letters or numbers.");
+    $("loginBtn").disabled = true;
+    $("loginBtn").textContent = "Please wait...";
+    message("loginMessage", "Connecting...", true);
+    try {
+      await initializeFirebase();
+      const now = Date.now();
+      const limitRef = ref(db, "loginLimits/" + username);
+      const result = await runTransaction(limitRef, current => {
+        const recent = (current && Array.isArray(current.timestamps) ? current.timestamps : [])
+          .filter(t => Number.isFinite(t) && now - t < WINDOW_MS);
+        if (recent.length >= MAX_LOGINS) return;
+        recent.push(now);
+        return { timestamps: recent };
+      });
+      if (!result.committed) {
+        message("loginMessage", "Limit reached. Try again after 2 minutes.");
+        return;
+      }
+
+      await set(ref(db, "users/" + username), { name, username, lastLogin: now });
+      await set(push(ref(db, "loginHistory")), { name, username, timestamp: now });
+      await runTransaction(ref(db, "totalLogins"), current => (Number(current) || 0) + 1);
+      message("loginMessage", "✓ Login Successfully!", true);
+    } catch (error) {
+      console.error(error);
+      message("loginMessage", error.message || "Login failed. Check Firebase settings and rules.");
+    } finally {
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Login";
+    }
+  });
+
+  $("openDashboardBtn").addEventListener("click", async () => {
+    if ($("adminPin").value !== ADMIN_PIN) return message("adminMessage", "Incorrect PIN.");
+    try {
+      await initializeFirebase();
+      showPage(dashboardPage);
+      await loadDashboard();
+    } catch (error) {
+      message("adminMessage", error.message || "Could not open dashboard.");
+    }
+  });
+
+  async function loadDashboard() {
+    $("historyList").innerHTML = "<p>Loading...</p>";
+    const [totalSnap, historySnap] = await Promise.all([
+      get(ref(db, "totalLogins")), get(ref(db, "loginHistory"))
+    ]);
+    $("totalLogins").textContent = Number(totalSnap.val()) || 0;
+    const data = historySnap.val() || {};
+    const entries = Object.values(data).sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const list = $("historyList");
+    list.replaceChildren();
+    if (!entries.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No login records yet.";
+      list.appendChild(empty);
+      return;
+    }
+    entries.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "row";
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = item.name || "Unknown";
+      const user = document.createElement("div");
+      user.className = "muted";
+      user.textContent = "@" + (item.username || "");
+      left.append(strong, user);
+      const time = document.createElement("span");
+      time.className = "muted";
+      time.textContent = item.timestamp ? new Date(item.timestamp).toLocaleString() : "";
+      row.append(left, time);
+      list.appendChild(row);
+    });
+  }
+  $("refreshBtn").addEventListener("click", () => loadDashboard().catch(e => alert(e.message)));
+</script>
+</body>
+</html>
