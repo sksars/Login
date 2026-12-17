@@ -1,250 +1,151 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f7fc">
 <title>Social Login</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:18px;
- font-family:Arial,sans-serif;
- color:#29243d;
- background:
- radial-gradient(circle at 10% 10%,#e9d9ff,transparent 35%),
- radial-gradient(circle at 90% 90%,#ffdce9,transparent 35%),
- #f8f7fc;
-}
-
-.wrap{width:100%;max-width:420px}
-
-.card{
- background:#fff;
- border:1px solid #eee8f7;
- border-radius:24px;
- padding:30px 25px;
- box-shadow:0 15px 50px #7254a51c;
-}
-
-.logo{
- width:65px;
- height:65px;
- margin:0 auto 18px;
- display:flex;
- align-items:center;
- justify-content:center;
- border-radius:21px;
- color:white;
- font-size:27px;
- font-weight:bold;
- background:linear-gradient(135deg,#7656d9,#e875a8);
- box-shadow:0 8px 20px #a45bd144;
-}
-
-h1{
- text-align:center;
- font-size:28px;
- margin:0 0 9px;
-}
-
-.subtitle{
- text-align:center;
- color:#89849a;
- font-size:14px;
- margin-bottom:27px;
-}
-
-.top{
- display:flex;
- justify-content:flex-end;
- margin-bottom:15px;
-}
-
-button{
- border:0;
- border-radius:12px;
- padding:13px 16px;
- font-size:14px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.settings{
- background:#f3effb;
- color:#7656d9;
- border:1px solid #e9e0fa;
-}
-
-label{
- display:block;
- font-size:13px;
- font-weight:bold;
- color:#5e5871;
- margin-bottom:7px;
-}
-
-.field{
- width:100%;
- padding:15px;
- margin-bottom:17px;
- border:1px solid #e8e3f0;
- border-radius:12px;
- background:#faf9fd;
- font-size:15px;
- outline:none;
-}
-
-.field:focus{
- border-color:#9c7be5;
- background:#fff;
- box-shadow:0 0 0 3px #a58be51c;
-}
-
-.primary{
- width:100%;
- color:white;
- background:linear-gradient(110deg,#7656d9,#a45bd1,#e875a8);
- box-shadow:0 7px 18px #a45bd133;
-}
-
-.primary:disabled{opacity:.6}
-
-.message{
- min-height:22px;
- margin-top:15px;
- text-align:center;
- font-size:13px;
- color:#16834d;
-}
-
-.hidden{display:none!important}
-
-.stat{
- text-align:center;
- font-size:36px;
- font-weight:800;
- color:#815bd0;
- margin:15px 0 25px;
-}
-
-.row{
- display:flex;
- justify-content:space-between;
- gap:10px;
- padding:14px 0;
- border-bottom:1px solid #f0edf5;
- font-size:13px;
-}
-
-.muted{color:#9691a3;font-size:12px}
-
-.list{
- max-height:330px;
- overflow:auto;
-}
-
-.back{
- width:100%;
- margin-top:12px;
- background:#f2eff9;
- color:#66529c;
- border:1px solid #e7e1f2;
-}
-
-.danger{color:#d94b68}
-
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif;color:#29243d;background:radial-gradient(circle at 10% 10%,#e9d9ff,transparent 35%),radial-gradient(circle at 90% 90%,#ffdce9,transparent 35%),#f8f7fc}
+.wrap{width:100%;max-width:420px}.card{background:#fff;border:1px solid #eee8f7;border-radius:24px;padding:30px 25px;box-shadow:0 15px 50px #7254a51c}
+.logo{width:65px;height:65px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;border-radius:21px;color:white;font-size:27px;font-weight:bold;background:linear-gradient(135deg,#7656d9,#e875a8);box-shadow:0 8px 20px #a45bd144}
+h1{text-align:center;font-size:28px;margin:0 0 9px}.subtitle{text-align:center;color:#89849a;font-size:14px;margin-bottom:25px}
+.top{display:flex;justify-content:flex-end;margin-bottom:15px}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.settings{background:#f3effb;color:#7656d9;border:1px solid #e9e0fa}
+label{display:block;font-size:13px;font-weight:bold;color:#5e5871;margin-bottom:7px}
+.field{width:100%;padding:15px;margin-bottom:17px;border:1px solid #e8e3f0;border-radius:12px;background:#faf9fd;font-size:15px;outline:none}
+.field:focus{border-color:#9c7be5;background:#fff;box-shadow:0 0 0 3px #a58be51c}
+.primary{width:100%;color:white;background:linear-gradient(110deg,#7656d9,#a45bd1,#e875a8);box-shadow:0 7px 18px #a45bd133}
+.message{min-height:22px;margin-top:15px;text-align:center;font-size:13px;color:#16834d}
+.hidden{display:none!important}.stat{text-align:center;font-size:36px;font-weight:800;color:#815bd0;margin:15px 0 25px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #f0edf5;font-size:13px}
+.muted{color:#9691a3;font-size:12px}.list{max-height:330px;overflow:auto}
+.back{width:100%;margin-top:12px;background:#f2eff9;color:#66529c;border:1px solid #e7e1f2;box-shadow:none}
+.danger{color:#d94b68}.delete{padding:7px 10px;background:#fff0f3;color:#d94b68;border:1px solid #ffd9e1;font-size:11px}
+.clear{width:100%;margin-top:12px;background:#fff0f3;color:#d94b68;border:1px solid #ffd9e1}
 h3{font-size:15px;margin-top:22px}
-
-@media(max-width:430px){
- .card{padding:27px 21px}
-}
+@media(max-width:430px){.card{padding:27px 21px}}
 </style>
 </head>
-
 <body>
-
 <div class="wrap">
-
 <section class="card" id="loginPage">
-
-<div class="logo">S</div>
-
-<h1>Welcome Back</h1>
+<div class="logo">S</div><h1>Welcome Back</h1>
 <div class="subtitle">Sign in to continue your journey</div>
-
-<div class="top">
-<button class="settings" id="settingsBtn">⚙ Settings</button>
-</div>
-
+<div class="top"><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
 <label for="username">Username</label>
-<input class="field" id="username"
-placeholder="Enter username"
-autocomplete="username">
-
+<input class="field" id="username" placeholder="Enter username" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label for="password">Password</label>
-<input class="field" id="password"
-type="password"
-placeholder="Enter password"
-autocomplete="current-password">
-
-<button class="primary" id="loginBtn">Login Now →</button>
-
-<div class="message" id="loginMessage"></div>
-
+<input class="field" id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+<button class="primary" id="loginBtn" type="button">Login Now →</button>
+<div class="message" id="loginMessage" role="status"></div>
 </section>
-
 <section class="card hidden" id="settingsPage">
-
-<div class="logo">⚙</div>
-<h1>Admin Panel</h1>
+<div class="logo">⚙</div><h1>Admin Panel</h1>
 <div class="subtitle">Enter your admin PIN</div>
-
 <label for="adminPin">Admin PIN</label>
-<input class="field" id="adminPin"
-type="password" placeholder="Enter PIN">
-
-<button class="primary" id="openDashboardBtn">
-Open Dashboard
-</button>
-
-<div class="message danger" id="adminMessage"></div>
-
-<button class="back" id="backBtn">← Back</button>
-
+<input class="field" id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
+<button class="primary" id="openDashboardBtn" type="button">Open Dashboard</button>
+<div class="message danger" id="adminMessage" role="status"></div>
+<button class="back" id="backBtn" type="button">← Back</button>
 </section>
-
 <section class="card hidden" id="dashboardPage">
-
-<div class="logo">S</div>
-<h1>Dashboard</h1>
+<div class="logo">S</div><h1>Dashboard</h1>
 <div class="subtitle">Your login activity</div>
-
-<h3>Total Successful Logins</h3>
-<div class="stat" id="totalLogins">0</div>
-
-<h3>Login History</h3>
-<div class="list" id="historyList">
-<p class="muted">Loading...</p>
-</div>
-
-<button class="back" id="refreshBtn">↻ Refresh</button>
-<button class="back" id="dashboardBackBtn">← Back to Login</button>
-
+<h3>Total Successful Logins</h3><div class="stat" id="totalLogins">0</div>
+<h3>Login History</h3><div class="list" id="historyList"><p class="muted">Loading...</p></div>
+<button class="clear" id="clearHistoryBtn" type="button">Delete All History</button>
+<button class="back" id="refreshBtn" type="button">↻ Refresh</button>
+<button class="back" id="dashboardBackBtn" type="button">← Back to Login</button>
 </section>
-
 </div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getDatabase, ref, get, set, push, remove, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
-<!-- Keep your existing Firebase JavaScript below this point.
-     Replace this comment with your existing <script type="module"> code.
-     Do not delete your Firebase login and dashboard functions. -->
+const firebaseConfig = {
+  apiKey: "AIzaSyBZ4Q186AqrN2vVtm38_sJZzNiE_djtIPE",
+  authDomain: "heck-sars.firebaseapp.com",
+  databaseURL: "https://heck-sars-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "heck-sars"
+};
+const ADMIN_PIN = "2580";
+const MAX_LOGINS = 6;
+const WINDOW_MS = 120000;
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const $ = id => document.getElementById(id);
+const pages = ["loginPage","settingsPage","dashboardPage"];
+function showPage(id){pages.forEach(page => $(page).classList.toggle("hidden",page !== id));}
+function message(id,text,good=false){$(id).textContent=text;$(id).style.color=good?"#16834d":"#d94b68";}
 
+// Settings button opens the PIN screen.
+$("settingsBtn").addEventListener("click",()=>{
+  $("adminPin").value="";
+  message("adminMessage","");
+  showPage("settingsPage");
+});
+$("backBtn").addEventListener("click",()=>showPage("loginPage"));
+$("dashboardBackBtn").addEventListener("click",()=>showPage("loginPage"));
+$("username").addEventListener("input",()=>{$("username").value=$("username").value.replace(/\s+/g,"").toLowerCase();});
+
+$("loginBtn").addEventListener("click",async()=>{
+  const username=$("username").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  const password=$("password").value;
+  if(username.length<3)return message("loginMessage","Enter a username with at least 3 characters.");
+  if(!password)return message("loginMessage","Please enter your password.");
+  const btn=$("loginBtn");btn.disabled=true;btn.textContent="Please wait...";
+  try{
+    const now=Date.now();
+    const limitRef=ref(db,"loginLimits/"+username);
+    const result=await runTransaction(limitRef,current=>{
+      const recent=(current&&Array.isArray(current.timestamps)?current.timestamps:[]).filter(t=>Number.isFinite(t)&&now-t<WINDOW_MS);
+      if(recent.length>=MAX_LOGINS)return;
+      recent.push(now);return {timestamps:recent};
+    });
+    if(!result.committed)return message("loginMessage","Limit reached. Try again after 2 minutes.");
+    // Password is checked only for non-empty input; it is not stored or transmitted.
+    await set(push(ref(db,"loginHistory")),{username,timestamp:now});
+    await runTransaction(ref(db,"totalLogins"),current=>(Number(current)||0)+1);
+    message("loginMessage","✓ Login Successfully!",true);
+    $("password").value="";
+  }catch(error){console.error(error);message("loginMessage",error.message||"Could not connect. Check database rules.");}
+  finally{btn.disabled=false;btn.textContent="Login Now →";}
+});
+
+$("openDashboardBtn").addEventListener("click",async()=>{
+  if($("adminPin").value!==ADMIN_PIN)return message("adminMessage","Incorrect PIN.");
+  try{showPage("dashboardPage");await loadDashboard();}
+  catch(error){showPage("settingsPage");message("adminMessage",error.message||"Could not load dashboard.");}
+});
+
+async function loadDashboard(){
+  $("historyList").textContent="Loading...";
+  const [totalSnap,historySnap]=await Promise.all([get(ref(db,"totalLogins")),get(ref(db,"loginHistory"))]);
+  $("totalLogins").textContent=Number(totalSnap.val())||0;
+  const entries=Object.entries(historySnap.val()||{}).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0));
+  const list=$("historyList");list.replaceChildren();
+  if(!entries.length){const p=document.createElement("p");p.className="muted";p.textContent="No login records yet.";list.appendChild(p);return;}
+  entries.forEach(([key,item])=>{
+    const row=document.createElement("div");row.className="row";
+    const left=document.createElement("div");
+    const strong=document.createElement("strong");strong.textContent=item.username||"Unknown";
+    const time=document.createElement("div");time.className="muted";time.textContent=item.timestamp?new Date(item.timestamp).toLocaleString():"";
+    left.append(strong,time);
+    const del=document.createElement("button");del.className="delete";del.type="button";del.textContent="Delete";
+    del.addEventListener("click",async()=>{if(!confirm("Delete this history record?"))return;try{await remove(ref(db,"loginHistory/"+key));await loadDashboard();}catch(e){alert(e.message);}});
+    row.append(left,del);list.appendChild(row);
+  });
+}
+$("refreshBtn").addEventListener("click",()=>loadDashboard().catch(e=>alert(e.message)));
+$("clearHistoryBtn").addEventListener("click",async()=>{
+  if(!confirm("Delete all login history? This cannot be undone."))return;
+  try{await remove(ref(db,"loginHistory"));await set(ref(db,"totalLogins"),0);await loadDashboard();}
+  catch(e){alert(e.message);}
+});
+</script>
 </body>
 </html>
