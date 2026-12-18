@@ -146,6 +146,7 @@ h3{font-size:14px;margin-top:22px;color:#444}
       await set(push(ref(db, "loginHistory")), { name, username, timestamp: now });
       await runTransaction(ref(db, "totalLogins"), current => (Number(current) || 0) + 1);
       message("loginMessage", "✓ Login Successfully!", true);
+      alert("✓ Login Successful!");
     } catch (error) {
       console.error(error);
       message("loginMessage", error.message || "Login failed. Check Firebase settings and rules.");
