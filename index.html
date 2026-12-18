@@ -3,31 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login System</title>
+  <meta name="theme-color" content="#fafafa">
+  <title>Login • Connect</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0d1224;color:#f4f6ff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px}
-    .wrap{width:100%;max-width:430px}.card{background:#171f38;border:1px solid #2b385d;border-radius:18px;padding:24px;box-shadow:0 18px 55px #0006}
-    h1{margin:0 0 8px;font-size:25px}p{color:#aab6d5;line-height:1.5}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-    button{border:0;border-radius:10px;padding:13px 16px;background:#7657ff;color:white;font-weight:700;cursor:pointer}
-    .settings{padding:9px 12px;background:#293657}.field{width:100%;padding:14px;margin:0 0 12px;border-radius:10px;border:1px solid #3a496e;background:#0e162b;color:white;font-size:16px;display:block}
-    label{font-size:14px;color:#c7d1eb;display:block;margin:0 0 2px}.primary{width:100%}.message{min-height:22px;margin:12px 0;color:#72e6ad;font-size:14px}.hidden{display:none!important}
-    .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2c3857;font-size:14px}.muted{color:#9eaccb}.stat{font-size:28px;font-weight:800;margin:8px 0 18px}
-    .list{max-height:340px;overflow:auto}.back{background:#34415f;margin-top:12px;width:100%}.danger{color:#ff9c9c}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#fafafa;color:#262626;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px 16px}
+    .wrap{width:100%;max-width:390px}
+    .card{background:#fff;border:1px solid #dbdbdb;border-radius:12px;padding:34px 38px 28px;box-shadow:0 8px 30px rgba(0,0,0,.035)}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:27px}
+    .top>div{min-width:0}
+    h1{margin:0 0 7px;font-size:27px;letter-spacing:-.8px;font-weight:750;color:#262626}
+    p{color:#737373;line-height:1.5;font-size:14px;margin:0}
+    .top>div:before{content:"";display:block;width:43px;height:43px;margin:0 0 15px;border-radius:13px;background:linear-gradient(135deg,#833ab4 0%,#fd1d1d 52%,#fcb045 100%);box-shadow:0 5px 14px rgba(225,48,108,.2)}
+    .top>div:after{content:"";position:absolute;width:15px;height:15px;border:2px solid white;border-radius:5px;transform:translate(13px,-48px);pointer-events:none}
+    button{border:0;border-radius:8px;padding:12px 15px;background:linear-gradient(100deg,#833ab4,#e1306c 58%,#fd1d1d);color:white;font-weight:700;font-size:14px;cursor:pointer;transition:filter .18s,transform .18s}
+    button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+    button:disabled{opacity:.65;cursor:wait;transform:none}
+    .settings{padding:9px 11px;background:#fff;color:#555;border:1px solid #dbdbdb;font-size:12px;white-space:nowrap}
+    .field{width:100%;height:46px;padding:0 13px;margin:6px 0 17px;border-radius:8px;border:1px solid #dbdbdb;background:#fafafa;color:#262626;font-size:14px;display:block;outline:none;transition:border-color .2s,box-shadow .2s}
+    .field:focus{border-color:#a8a8a8;box-shadow:0 0 0 3px rgba(193,53,132,.07);background:#fff}
+    label{font-size:12px;color:#555;display:block;margin:0 0 2px;font-weight:650}
+    .primary{width:100%;height:43px;margin-top:2px}
+    .message{min-height:22px;margin:13px 0 0;color:#16834b;font-size:13px;text-align:center}
+    .hidden{display:none!important}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #efefef;font-size:14px}
+    .muted{color:#8e8e8e;font-size:12px}
+    .stat{font-size:32px;font-weight:750;margin:9px 0 22px;color:#c13584}
+    .list{max-height:340px;overflow:auto}
+    .back{background:#f5f5f5;color:#333;border:1px solid #dbdbdb;margin-top:12px;width:100%}
+    .danger{color:#d9304f}
+    #settingsPage h1,#dashboardPage h1{font-size:23px}
+    #settingsPage .top,#dashboardPage .top{margin-bottom:18px}
+    #dashboardPage h3{font-size:15px;margin:18px 0 4px}
+    @media(max-width:420px){.card{padding:29px 23px 25px}.top{gap:6px}h1{font-size:25px}.settings{padding:8px 9px}}
   </style>
 </head>
 <body>
 <div class="wrap">
   <section class="card" id="loginPage">
-    <div class="top"><div><h1>Welcome</h1><p>Login with your name and username</p></div><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
-    <label for="username">Username</label><input class="field" id="username" autocomplete="username" placeholder="Choose your username" autocapitalize="none" spellcheck="false">
-    <label for="name">Your Name</label><input class="field" id="name" autocomplete="name" placeholder="Enter your name">
-    <button class="primary" id="loginBtn" type="button">Login</button>
+    <div class="top"><div><h1>Welcome</h1><p>Sign in and stay connected.</p></div><button class="settings" id="settingsBtn" type="button">⚙ Settings</button></div>
+    <label for="username">USERNAME</label><input class="field" id="username" autocomplete="username" placeholder="Choose your username" autocapitalize="none" spellcheck="false">
+    <label for="name">YOUR NAME</label><input class="field" id="name" autocomplete="name" placeholder="Enter your name">
+    <button class="primary" id="loginBtn" type="button">Log in</button>
     <div class="message" id="loginMessage" role="status"></div>
   </section>
 
   <section class="card hidden" id="settingsPage">
     <h1>Admin Settings</h1><p>Enter admin PIN to open the dashboard.</p>
-    <label for="adminPin">Admin PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
+    <label for="adminPin">ADMIN PIN</label><input class="field" id="adminPin" type="password" inputmode="numeric" placeholder="Enter PIN">
     <button class="primary" id="openDashboardBtn" type="button">Open Dashboard</button>
     <div class="message danger" id="adminMessage" role="status"></div>
     <button class="back" id="backBtn" type="button">Back</button>
@@ -66,7 +89,7 @@
   }
   function message(id, text, good=false) {
     $(id).textContent = text;
-    $(id).style.color = good ? "#72e6ad" : "#ff9c9c";
+    $(id).style.color = good ? "#16834b" : "#d9304f";
   }
 
   async function initializeFirebase() {
@@ -125,7 +148,7 @@
       message("loginMessage", error.message || "Login failed. Check Firebase settings and rules.");
     } finally {
       $("loginBtn").disabled = false;
-      $("loginBtn").textContent = "Login";
+      $("loginBtn").textContent = "Log in";
     }
   });
 
